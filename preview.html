@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chanuka Kavinda — Software Engineer</title>
+<meta name="description" content="Software Engineering undergraduate at NSBM Green University and mobile application developer intern at Sri Lanka Telecom. Flutter, APIs and everything in between." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f5f6f8;
+  --ink: #0a0e14;
+  --ink-2: #4a5462;
+  --ink-3: #8a93a0;
+  --rule: #e2e6eb;
+  --accent: #0047ff;
+  --accent-soft: #e6edff;
+
+  --font-display: var(--font-archivo, 'Archivo'), 'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-serif, 'Newsreader'), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-code, 'JetBrains Mono'), 'SF Mono', Menlo, monospace;
+
+  --measure: 660px;
+  --rail-w: 172px;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   TYPOGRAPHY PRIMITIVES
+   ============================================================ */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(38px, 7vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(23px, 3.2vw, 29px);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  margin: 0;
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.t-lead {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 34em;
+}
+
+.t-body {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 36em;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.t-accent {
+  color: var(--accent);
+}
+
+/* ============================================================
+   SHELL + ROUTE RAIL  (the signature element)
+   ============================================================ */
+.shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .shell {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    max-width: 1000px;
+  }
+
+  .rail {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 132px;
+  }
+}
+
+.rail-inner {
+  position: relative;
+  padding-left: 5px;
+}
+
+/* the hairline the stations sit on */
+.rail-line {
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+
+/* dot that travels down the line on first paint */
+.rail-runner {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: rail-travel 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes rail-travel {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2px);
+    opacity: 0;
+  }
+}
+
+.rail-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.rail-stop {
+  position: relative;
+  padding: 0 0 26px 22px;
+}
+
+.rail-stop:last-child {
+  padding-bottom: 0;
+}
+
+.rail-stop button {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 200ms ease;
+}
+
+.rail-stop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.rail-stop:hover button {
+  color: var(--ink);
+}
+
+.rail-stop.is-active button {
+  color: var(--ink);
+}
+
+.rail-stop.is-active::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.25);
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+  padding: 84px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 24px;
+}
+
+.section-head {
+  margin-bottom: 34px;
+}
+
+.section-head .t-mono {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 128px 0 84px;
+  border-top: none;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 71, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 71, 255, 0);
+  }
+}
+
+.hero .t-display {
+  margin-bottom: 26px;
+  max-width: 14em;
+}
+
+.reveal {
+  display: block;
+  animation: reveal 780ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.reveal-1 { animation-delay: 60ms; }
+.reveal-2 { animation-delay: 160ms; }
+.reveal-3 { animation-delay: 260ms; }
+.reveal-4 { animation-delay: 380ms; }
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.btn-ghost:hover {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Rows (work + projects share this grid) ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.row-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding-top: 5px;
+  white-space: nowrap;
+}
+
+.row-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.row-org {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.row-body {
+  margin: 0 0 14px;
+  color: var(--ink-2);
+  font-size: 16px;
+  max-width: 34em;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .row-meta {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Project link behaviour ---------- */
+.proj-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: color 180ms ease;
+}
+
+.proj-link:hover {
+  color: var(--accent);
+}
+
+.proj-link .arrow {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.proj-link:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---------- Tech chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 3px 8px;
+  background: var(--paper);
+}
+
+.chip-muted {
+  color: var(--ink-3);
+  background: var(--paper-2);
+  border-color: transparent;
+}
+
+/* ---------- Toolkit ---------- */
+.kit-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+
+.kit-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+@media (max-width: 640px) {
+  .kit-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ---------- Contact ---------- */
+.mail {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 4.6vw, 40px);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  display: inline-block;
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 4px;
+  transition: color 200ms ease, border-color 200ms ease;
+  word-break: break-word;
+}
+
+.mail:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 30px;
+  list-style: none;
+  padding: 0;
+}
+
+.socials a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.socials a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 26px 0 54px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   TOP BAR  (appears on scroll; carries section nav on mobile)
+   ============================================================ */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-101%);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topbar.is-visible {
+  transform: translateY(0);
+}
+
+.topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-name {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 180ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link.is-active {
+  color: var(--accent);
+}
+
+.topbar-cta {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.topbar-cta:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* the rail already is the section nav on wide screens, so hand off */
+@media (min-width: 1040px) {
+  .topbar-nav {
+    display: none;
+  }
+  .topbar-cta {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar-inner {
+    padding: 12px 20px;
+  }
+  .topbar-nav {
+    gap: 13px;
+  }
+  .nav-link {
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="topbar-name" data-to="intro">Chanuka Kavinda</button>
+
+    <nav class="topbar-nav" aria-label="Sections">
+      <button class="nav-link" data-to="work">Work</button>
+      <button class="nav-link" data-to="projects">Projects</button>
+      <button class="nav-link" data-to="toolkit">Toolkit</button>
+      <button class="nav-link" data-to="contact">Contact</button>
+    </nav>
+
+    <a class="topbar-cta" href="mailto:chanuka.works22@gmail.com">Get in touch ↗</a>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Sections">
+    <div class="rail-inner">
+      <span class="rail-line" aria-hidden="true"></span>
+      <span class="rail-runner" aria-hidden="true"></span>
+      <ul class="rail-stops">
+        <li class="rail-stop is-active"><button data-to="intro">Intro</button></li>
+        <li class="rail-stop"><button data-to="work">Work</button></li>
+        <li class="rail-stop"><button data-to="projects">Projects</button></li>
+        <li class="rail-stop"><button data-to="toolkit">Toolkit</button></li>
+        <li class="rail-stop"><button data-to="contact">Contact</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section id="intro" class="section hero">
+      <div class="hero-eyebrow reveal reveal-1">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="t-mono">Homagama, Sri Lanka · Open to junior software engineering roles</span>
+      </div>
+
+      <h1 class="t-display reveal reveal-2">I build mobile apps end to end — interface, state, and the API underneath.</h1>
+
+      <p class="t-lead reveal reveal-3">
+        Software Engineering undergraduate at NSBM Green University, currently a mobile application
+        developer intern at Sri Lanka Telecom. I work mainly in Flutter, turning designs into screens
+        that hold up, keeping state predictable, and wiring it all to the services behind it.
+      </p>
+
+      <div class="hero-actions reveal reveal-4">
+        <a class="btn" href="mailto:chanuka.works22@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="/resume.pdf" download>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Download CV
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Work ─────────────────────────────────────────────── -->
+    <section id="work" class="section">
+      <header class="section-head">
+        <span class="t-mono">Work &amp; education</span>
+        <h2 class="t-h2">Where I&rsquo;ve been building.</h2>
+      </header>
+
+      <article class="row">
+        <div class="row-meta">2026 —</div>
+        <div>
+          <div class="row-title">
+            <h3 class="t-h3">Mobile Application Developer, Intern</h3>
+            <span class="row-org">Sri Lanka Telecom</span>
+          </div>
+          <p class="row-body">
+            Building production Flutter applications with the mobile team — translating designs into
+            screens, managing app state across multi-step flows, and integrating the REST services
+            behind them. Day to day this means branch-based Git work and reviews before merge.
+          </p>
+          <ul class="chips">
+            <li class="chip">Flutter</li>
+            <li class="chip">Dart</li>
+            <li class="chip">REST APIs</li>
+            <li class="chip">State management</li>
+            <li class="chip">Git</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="row-meta">2023 — 2026</div>
+        <div>
+          <div class="row-title">
+            <h3 class="t-h3">BSc (Hons) Software Engineering</h3>
+            <span class="row-org">NSBM Green University</span>
+          </div>
+          <p class="row-body">
+            Coursework across software architecture, artificial intelligence, computer graphics, and
+            parallel and distributed computing. Most of my project work has been team-based, which is
+            where I learned to work in a shared repository without breaking anyone else.
+          </p>
+          <ul class="chips">
+            <li class="chip">Software Engineering</li>
+            <li class="chip">AI</li>
+            <li class="chip">Distributed Systems</li>
+            <li class="chip">Computer Graphics</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ── Projects ─────────────────────────────────────────── -->
+    <section id="projects" class="section">
+      <header class="section-head">
+        <span class="t-mono">Selected projects</span>
+        <h2 class="t-h2">Things I shipped, and what they solve.</h2>
+      </header>
+
+      <article class="row">
+        <div class="row-meta">2026</div>
+        <div>
+          <div class="row-title">
+            <h3 class="t-h3">Bus Booking App</h3>
+            <span class="row-org">Internship project</span>
+          </div>
+          <p class="row-body">
+            A multi-step booking flow built in Flutter: route search, a seat map that stays in sync
+            with live availability, and an in-app payment step. I built the screens and connected them
+            to the booking service behind them.
+          </p>
+          <ul class="chips">
+            <li class="chip">Flutter</li>
+            <li class="chip">Dart</li>
+            <li class="chip">REST APIs</li>
+            <li class="chip">Provider</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="row-meta">2025</div>
+        <div>
+          <div class="row-title">
+            <a class="proj-link t-h3" href="https://github.com/ChanukaKavinda/Weather_app" target="_blank" rel="noreferrer">
+              Weather App<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <span class="row-org">Personal project</span>
+          </div>
+          <p class="row-body">
+            Search a city and get current conditions and the forecast back. Built with plain
+            JavaScript, no framework — which meant handling the fetch, the loading and error states,
+            and the DOM updates by hand.
+          </p>
+          <ul class="chips">
+            <li class="chip">JavaScript</li>
+            <li class="chip">HTML</li>
+            <li class="chip">CSS</li>
+            <li class="chip">REST API</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="row-meta">2025</div>
+        <div>
+          <div class="row-title">
+            <a class="proj-link t-h3" href="https://github.com/LahiruDilhara/ComputerVisionAttendenceSystem" target="_blank" rel="noreferrer">
+              SAMS — signature recognition<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <span class="row-org">Team project, NSBM</span>
+          </div>
+          <p class="row-body">
+            An attendance system that verifies a handwritten signature against samples enrolled at
+            registration. I built the recognition module: preprocessing, feature extraction and the
+            match scoring that decides accept or reject.
+          </p>
+          <ul class="chips">
+            <li class="chip">Python</li>
+            <li class="chip">OpenCV</li>
+            <li class="chip">NumPy</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ── Toolkit ──────────────────────────────────────────── -->
+    <section id="toolkit" class="section">
+      <header class="section-head">
+        <span class="t-mono">Toolkit</span>
+        <h2 class="t-h2">What I reach for.</h2>
+      </header>
+
+      <div class="kit-row">
+        <div class="row-meta">Languages</div>
+        <ul class="chips">
+          <li class="chip chip-muted">Dart</li>
+          <li class="chip chip-muted">JavaScript</li>
+          <li class="chip chip-muted">Python</li>
+          <li class="chip chip-muted">Java</li>
+          <li class="chip chip-muted">C#</li>
+          <li class="chip chip-muted">C</li>
+          <li class="chip chip-muted">HTML</li>
+          <li class="chip chip-muted">CSS</li>
+        </ul>
+      </div>
+
+      <div class="kit-row">
+        <div class="row-meta">Frameworks</div>
+        <ul class="chips">
+          <li class="chip chip-muted">Flutter</li>
+          <li class="chip chip-muted">React</li>
+          <li class="chip chip-muted">Next.js</li>
+          <li class="chip chip-muted">Node.js</li>
+        </ul>
+      </div>
+
+      <div class="kit-row">
+        <div class="row-meta">Tooling</div>
+        <ul class="chips">
+          <li class="chip chip-muted">Git</li>
+          <li class="chip chip-muted">GitHub</li>
+          <li class="chip chip-muted">Figma</li>
+          <li class="chip chip-muted">VS Code</li>
+          <li class="chip chip-muted">Android Studio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Contact ──────────────────────────────────────────── -->
+    <section id="contact" class="section">
+      <header class="section-head">
+        <span class="t-mono">Contact</span>
+        <h2 class="t-h2">Hiring, or want to build something?</h2>
+      </header>
+
+      <p class="t-body" style="margin-bottom:28px">
+        I read everything and reply within a day or two. Internships, junior roles and freelance
+        Flutter work are all welcome.
+      </p>
+
+      <a class="mail" href="mailto:chanuka.works22@gmail.com">chanuka.works22@gmail.com</a>
+
+      <ul class="socials">
+        <li><a href="https://github.com/ChanukaKavinda" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/chanukakavinda" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:chanuka.works22@gmail.com">Email</a></li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <span class="t-mono">© 2026 Chanuka Kavinda</span>
+      <span class="t-mono">Built with Next.js</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var ids = ['intro', 'work', 'projects', 'toolkit', 'contact'];
+
+  // every [data-to] scrolls to its section
+  document.querySelectorAll('[data-to]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var target = document.getElementById(el.dataset.to);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // show the top bar once the hero is behind you
+  var topbar = document.getElementById('topbar');
+  var onScroll = function () {
+    topbar.classList.toggle('is-visible', window.scrollY > 260);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // scroll-spy: marks the active station on the rail and in the top bar
+  var setActive = function (id) {
+    document.querySelectorAll('.rail-stop').forEach(function (li) {
+      li.classList.toggle('is-active', li.querySelector('[data-to]').dataset.to === id);
+    });
+    document.querySelectorAll('.nav-link').forEach(function (a) {
+      a.classList.toggle('is-active', a.dataset.to === id);
+    });
+  };
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      var visible = entries
+        .filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })[0];
+      if (visible) setActive(visible.target.id);
+    },
+    { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+  );
+
+  ids.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
